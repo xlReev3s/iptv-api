@@ -1,0 +1,15 @@
+name: Sync upstream
+on:
+  schedule:
+    - cron: '0 4 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh api --method POST repos/$GITHUB_REPOSITORY/merge-upstream -f branch=master
+        env:
+          GH_TOKEN: ${{ github.token }}
